@@ -1,5 +1,7 @@
 # 从镜头单到 Mac 收片
 
+[![Mac 上的 Codex 发送纸船任务，Windows 上的 NVIDIA 显卡生成视频，Mac 自动收片](overview.png)](overview.png)
+
 [返回首页](../README.md) · [高清图](architecture.png) · [可编辑 SVG](architecture.svg)
 
 ![主机、受控桥和本机推理的边界](architecture.png)

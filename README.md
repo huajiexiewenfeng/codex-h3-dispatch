@@ -1,5 +1,7 @@
 # 用 Codex 调度家里闲置的 NVIDIA GPU
 
+[![Mac 上的 Codex 发送纸船任务，Windows 上的 NVIDIA 显卡生成视频，Mac 自动收片](docs/overview.png)](docs/overview.png)
+
 在 Mac 上告诉 Codex 要做哪个镜头。它通过 `$h3-dispatch` 把任务交给家里的 Windows，等 ComfyUI 生成视频，再按任务号把 MP4 取回 Mac，核对文件指纹和视频规格，最后完整解码。
 
 这是文章《别让显卡吃灰，我用 Codex 统一调度家里的 NVIDIA GPU》的配套仓库。**一次把完整镜头派给一台电脑，两台机器的显存各自独立。**

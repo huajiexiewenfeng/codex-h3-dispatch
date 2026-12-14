@@ -34,5 +34,6 @@ h3-smoke.*/
 inputs/
 workflow*/
 
-# Only the reviewed architecture illustration is part of the public docs.
+# Only the reviewed architecture illustrations are part of the public docs.
 !docs/architecture.png
+!docs/overview.png
