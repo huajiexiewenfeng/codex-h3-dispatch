@@ -33,3 +33,6 @@ h3-outputs/
 h3-smoke.*/
 inputs/
 workflow*/
+
+# Only the reviewed architecture illustration is part of the public docs.
+!docs/architecture.png
