@@ -1,0 +1,4 @@
+interface:
+  display_name: "H3 镜头调度与回传"
+  short_description: "按镜头要求分配 Mac 与家庭 Windows 算力并核验回传的 MP4 原片"
+  default_prompt: "用 $h3-dispatch 先做镜头分配计划，按授权执行后核对回传原片。"

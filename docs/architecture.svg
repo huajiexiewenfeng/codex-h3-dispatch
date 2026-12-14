@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1110" viewBox="0 0 1440 1110" role="img" aria-labelledby="title desc">
+<title id="title">Codex 调度家庭 NVIDIA GPU 的完整路径</title>
+<desc id="desc">Mac 上的 Codex 通过 h3-dispatch 指定 Windows 接单。经过授权的家庭 HTTPS 服务在本机提交一次 ComfyUI 工作流。原片由 Mac 在局域网内按原任务号取回，核对哈希和规格并完整解码。中断后按原单查询，不重派。</desc>
+<defs>
+  <marker id="green" markerHeight="10" markerWidth="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#00745a"/></marker>
+  <marker id="blue" markerHeight="10" markerWidth="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#2256a3"/></marker>
+  <marker id="gray" markerHeight="11" markerWidth="11" refX="9" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L10 5 0 10Z" fill="#658076"/></marker>
+  <style>
+    text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:23px;fill:#213e37}
+    .display{font-size:41px;font-weight:700;fill:#fff}.summary{font-size:23px;fill:#c6e3d9}
+    .lane{font-size:26px;font-weight:650}.head{font-size:25px;font-weight:650;fill:#173d35}
+    .hint{font-size:21px;fill:#45625b}.note{font-size:20px;fill:#47615a}
+    .go,.back{font-size:22px;font-weight:650;fill:#00745a}.back{fill:#2256a3}
+    .step{font-family:Menlo,Consolas,monospace;font-size:21px;font-weight:bold;fill:#fff}
+    .panel{fill:#fff;stroke:#ccddd7;stroke-width:2}.left{fill:#e9f6f1;stroke:#8ac9b6;stroke-width:2}
+    .shadow{fill:#e9f0ef}.right{fill:#edf4ff;stroke:#a0bce3;stroke-width:2}
+    .flow{stroke:#658076;stroke-width:3;fill:none;marker-end:url(#gray)}
+    .out{stroke:#00745a;stroke-width:3;fill:none;marker-end:url(#green)}
+    .in{stroke:#2256a3;stroke-width:3;fill:none;marker-end:url(#blue)}
+  </style>
+</defs>
+<rect width="1440" height="1110" fill="#f5f8f7"/>
+<path d="M0 0H1440V141H0Z" fill="#103c33"/>
+<text x="46" y="62" class="display">一条视频任务，怎样用上家里的 NVIDIA GPU？</text>
+<text x="48" y="108" class="summary">Mac 负责派单和验收，Windows 独立生成。两台机器各用自己的显存。</text>
+<g transform="translate(1240 43)" fill="none" stroke="#a3e4c2" stroke-width="3">
+<rect width="143" height="66" rx="9"/><circle cx="39" cy="33" r="22"/><circle cx="104" cy="33" r="22"/>
+<path d="M22 33h34m-17-17v34m48-17h34m-17-17v34M18 72h97"/>
+</g>
+<rect class="panel" x="35" y="167" width="514" height="729" rx="21"/>
+<rect class="panel" x="891" y="167" width="514" height="729" rx="21"/>
+<text x="63" y="215" class="lane">Mac　/　主力电脑</text>
+<text x="919" y="215" class="lane">Windows　/　显卡所在的电脑</text>
+<g text-anchor="middle">
+<text class="lane" x="720" y="205">家庭局域网</text>
+<text x="720" y="240" class="hint">HTTPS 直连</text>
+<text x="720" y="270" class="hint">校验证书和令牌</text>
+</g>
+<rect x="61" y="244" width="462" height="116" rx="13" class="panel"/>
+<text x="83" y="284" class="head">用户 → Codex</text>
+<text x="83" y="319" class="hint">确定独立镜头、目标设备和授权范围</text>
+<text x="83" y="346" class="hint">镜头单写明规格、提示词和种子</text>
+<path class="flow" d="M292 360v30"/>
+<rect x="61" y="394" width="462" height="189" rx="13" class="left"/>
+<text x="83" y="433" class="head">h3-dispatch　/　Mac 调度器</text>
+<text x="83" y="473">plan　检查规格、队列及接单状态</text>
+<text x="83" y="512">run　先记任务号，再提交一次</text>
+<text x="83" y="551" class="hint">run.json 保存任务号和取件进度</text>
+<path class="flow" d="M292 583v34"/>
+<rect x="61" y="621" width="462" height="157" rx="13" class="right"/>
+<text x="83" y="662" class="head">取回 MP4，逐项核验</text>
+<text x="83" y="701">文件大小、SHA-256 和视频规格</text>
+<text x="83" y="737">ffprobe 计帧，ffmpeg 完整解码</text>
+<path class="flow" d="M292 778v27"/>
+<rect x="61" y="810" width="462" height="62" rx="12" fill="#0d6653"/>
+<text x="292" y="850" text-anchor="middle" style="fill:white;font-weight:600">native.mp4　+　READY.json</text>
+<rect x="917" y="244" width="462" height="199" rx="13" class="left"/>
+<text x="939" y="284" class="head">bridge.py　/　受控接口</text>
+<text x="939" y="322">校验来源凭据和镜头规格</text>
+<text x="939" y="360">SQLite 保存任务号和执行状态</text>
+<text x="939" y="398" class="hint">复用原单，限制为一个在途任务</text>
+<path class="flow" d="M1148 443v34"/>
+<rect x="917" y="481" width="462" height="177" rx="13" class="panel"/>
+<text x="939" y="521" class="head">ComfyUI　/　仅在本机运行</text>
+<text x="939" y="561">使用机主已审核的 H3 工作流</text>
+<text x="939" y="601">RTX 4060 Ti 独立完成推理</text>
+<text x="939" y="634" class="hint">模型与工作流留在 Windows</text>
+<path class="flow" d="M1148 658v33"/>
+<rect x="917" y="695" width="462" height="177" rx="13" class="right"/>
+<text x="939" y="736" class="head">按任务号归档原片</text>
+<text x="939" y="776">从指定输出节点读取 MP4</text>
+<text x="939" y="813">桥接服务检查规格、计算指纹</text>
+<text x="939" y="849" class="hint">完成回执和视频文件分开取回</text>
+<g text-anchor="middle">
+<text x="720" y="324" class="go">① 查询是否就绪</text>
+<path class="out" d="M555 345H883"/>
+<text x="720" y="405" class="go">② 提交整条任务</text>
+<path class="out" d="M555 425H883"/>
+<text x="720" y="487" class="go">③ 按任务号查进度</text>
+<path class="out" d="M555 507H883"/>
+<text x="720" y="575" class="back">④ 返回状态和文件指纹</text>
+<path class="in" d="M885 595H557"/>
+<text x="720" y="657" class="go">⑤ 请求下载原片</text>
+<path class="out" d="M555 677H883"/>
+<text x="720" y="743" class="back">⑥ 传回 MP4</text>
+<path class="in" d="M885 763H557" style="stroke-width:5"/>
+<text x="720" y="820" class="hint">文件直传，无需 VPS</text>
+<text x="720" y="850" class="hint">只与桥接服务通信</text>
+</g>
+<rect x="35" y="921" width="1370" height="83" rx="14" fill="#fff4db" stroke="#ead39d"/>
+<text x="62" y="973" style="font-weight:700;fill:#80521d">中断恢复</text>
+<text x="201" y="973" style="fill:#654919">resume --collect-only　沿用原单查询或取件，已验文件直接复用。状态未知时暂停，避免重复生成。</text>
+<text x="46" y="1050" class="hint">纸船实测　｜　Windows 生成 66.47 秒　·　Mac 提交到技术验收约 76 秒，包含生成时间　·　画质需另行检查</text>
+<text x="46" y="1085" class="note">图示为指定单台 Windows 的路径。可选的 Mac 本机生成与回环模拟均为独立路径，详见架构说明。</text>
+</svg>

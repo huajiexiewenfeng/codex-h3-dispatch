@@ -1,0 +1,39 @@
+{
+  "verified": false,
+  "workflow": "workflow-api.json",
+  "workflow_sha256": "替换为机主核准的64位小写十六进制摘要",
+  "output_root": "ComfyUI/output",
+  "comfy_port": 8188,
+  "device_index": 0,
+  "min_free_mib": 0,
+  "profile": {
+    "name": "owner-t2v-v1",
+    "mode": "t2v",
+    "width": 704,
+    "height": 384,
+    "frames": 124,
+    "fps": 24,
+    "seconds": null
+  },
+  "mapping": {
+    "prompt": [
+      "6",
+      "text"
+    ],
+    "seed": [
+      "3",
+      "seed"
+    ],
+    "prefix": [
+      "9",
+      "filename_prefix"
+    ]
+  },
+  "models": [
+    {
+      "category": "diffusion_models",
+      "node": "12",
+      "input": "unet_name"
+    }
+  ]
+}

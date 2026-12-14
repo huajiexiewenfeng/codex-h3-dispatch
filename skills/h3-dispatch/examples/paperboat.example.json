@@ -1,0 +1,23 @@
+{
+  "project": "paperboat",
+  "version": "v1",
+  "allow_generate": false,
+  "allow_mac": false,
+  "allow_windows": false,
+  "shots": [
+    {
+      "shot": "S01",
+      "device": "windows",
+      "independent": true,
+      "send": false,
+      "profile": "owner-t2v-v1",
+      "mode": "t2v",
+      "width": 704,
+      "height": 384,
+      "frames": 124,
+      "fps": 24,
+      "seed": 17,
+      "prompt": "A small white paper boat floats on a quiet pond in soft daylight. A gentle breeze ripples the water."
+    }
+  ]
+}
